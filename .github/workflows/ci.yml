@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v7
-    - uses: actions/setup-java@v6.1.0
+    - uses: actions/setup-java@v6.3.0
       with:
         distribution: ${{ env.JAVA_DISTRIBUTION }}
         java-version: ${{ env.JAVA_VERSION }}
@@ -31,7 +31,7 @@ jobs:
     steps:
     - uses: actions/checkout@v7
     - uses: android-actions/setup-android@v4.0.4
-    - uses: actions/setup-java@v6.1.0
+    - uses: actions/setup-java@v6.3.0
       with:
         distribution: ${{ env.JAVA_DISTRIBUTION }}
         java-version: ${{ env.JAVA_VERSION }}
@@ -44,7 +44,7 @@ jobs:
     steps:
     - uses: actions/checkout@v7
     - uses: android-actions/setup-android@v4.0.4
-    - uses: actions/setup-java@v6.1.0
+    - uses: actions/setup-java@v6.3.0
       with:
         distribution: ${{ env.JAVA_DISTRIBUTION }}
         java-version: ${{ env.JAVA_VERSION }}
@@ -57,7 +57,7 @@ jobs:
     steps:
     - uses: actions/checkout@v7
     - uses: android-actions/setup-android@v4.0.4
-    - uses: actions/setup-java@v6.1.0
+    - uses: actions/setup-java@v6.3.0
       with:
         distribution: ${{ env.JAVA_DISTRIBUTION }}
         java-version: ${{ env.JAVA_VERSION }}
@@ -70,7 +70,7 @@ jobs:
     steps:
     - uses: actions/checkout@v7
     - uses: android-actions/setup-android@v4.0.4
-    - uses: actions/setup-java@v6.1.0
+    - uses: actions/setup-java@v6.3.0
       with:
         distribution: ${{ env.JAVA_DISTRIBUTION }}
         java-version: ${{ env.JAVA_VERSION }}
@@ -83,7 +83,7 @@ jobs:
     steps:
     - uses: actions/checkout@v7
     - uses: android-actions/setup-android@v4.0.4
-    - uses: actions/setup-java@v6.1.0
+    - uses: actions/setup-java@v6.3.0
       with:
         distribution: ${{ env.JAVA_DISTRIBUTION }}
         java-version: ${{ env.JAVA_VERSION }}
@@ -96,7 +96,7 @@ jobs:
     steps:
     - uses: actions/checkout@v7
     - uses: android-actions/setup-android@v4.0.4
-    - uses: actions/setup-java@v6.1.0
+    - uses: actions/setup-java@v6.3.0
       with:
         distribution: ${{ env.JAVA_DISTRIBUTION }}
         java-version: ${{ env.JAVA_VERSION }}
@@ -142,7 +142,7 @@ jobs:
     steps:
     - uses: actions/checkout@v7
     - uses: android-actions/setup-android@v4.0.4
-    - uses: actions/setup-java@v6.1.0
+    - uses: actions/setup-java@v6.3.0
       with:
         distribution: ${{ env.JAVA_DISTRIBUTION }}
         java-version: ${{ env.JAVA_VERSION }}
