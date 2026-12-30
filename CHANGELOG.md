@@ -1,5 +1,11 @@
 ## Changelog
 
+### 7.0.0
+
+- release: promote 7.0.0-beta1 to the stable 7.0.0 release with no SDK implementation changes
+
+The SDK 37 migration requirements and compatibility notes below also apply to 7.0.0.
+
 ### 7.0.0-beta1
 
 - breaking: require compile SDK 37 for consuming applications; the supported, CI-validated SDK 37 consumer baseline is AGP 9.1.1, Gradle 9.3.1, and JDK 17

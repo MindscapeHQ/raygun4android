@@ -16,11 +16,11 @@ This means that the library is now fully compatible with Kotlin Coroutines and p
 We recommend using those if you are using Kotlin in your project.
 As well, the library is still compatible with pure Java Android applications.
 
-Raygun4Android 6.3.1 is the current stable release of the provider and supports Android 6+.
+Raygun4Android 7.0.0 is the current stable release of the provider and supports Android 6+.
 
 See the [changelog](CHANGELOG.md) for release notes.
 
-The `develop` branch contains development for version 7 and supports Android 6+.
+The `develop` branch contains ongoing development and supports Android 6+.
 
 If you want the *very old* stable version 3.0.6 please check out the change set labelled with `v3.0.6` and go from there.
 
@@ -99,7 +99,7 @@ Then add the following to your **module's** `build.gradle.kts`:
 
 ```kotlin
 dependencies {
-    implementation("com.raygun:raygun4android:6.0.0")
+    implementation("com.raygun:raygun4android:7.0.0")
 }
 ```
 
