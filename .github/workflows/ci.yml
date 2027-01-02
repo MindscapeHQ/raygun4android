@@ -161,4 +161,22 @@ jobs:
         api-level: ${{ matrix.api-level }}
         target: google_apis
         arch: x86_64
-        script: ./gradlew connectedCheck
+        # Capture logcat before the runner shuts down the emulator. It runs each line in a new shell.
+        script: >-
+          ./gradlew connectedCheck || {
+          status=$?;
+          adb logcat -d -b main -b system -b events -b crash -v threadtime
+          TestRunner:I AndroidRuntime:E ActivityTaskManager:I WindowManager:I InputDispatcher:I
+          input_focus:I wm_set_resumed_activity:I WM-GreedyScheduler:D WM-WorkerWrapper:D '*:S' > logcat.txt;
+          exit "$status";
+          }
+    - name: Upload device test diagnostics
+      if: failure()
+      uses: actions/upload-artifact@v7
+      with:
+        name: connected-tests-api-${{ matrix.api-level }}
+        retention-days: 7
+        path: |
+          app/build/outputs/androidTest-results/connected/**/*.xml
+          app/build/reports/androidTests/connected/
+          logcat.txt
