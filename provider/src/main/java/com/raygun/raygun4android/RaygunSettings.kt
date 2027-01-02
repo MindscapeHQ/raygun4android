@@ -91,11 +91,12 @@ object RaygunSettings {
             }
         }
 
-    class IgnoredURLs internal constructor(
-        vararg defaultIgnoredUrls: String,
-    ) : HashSet<String>() {
-        init {
-            this.addAll(defaultIgnoredUrls.toList())
+    class IgnoredURLs
+        internal constructor(
+            vararg defaultIgnoredUrls: String,
+        ) : HashSet<String>() {
+            init {
+                this.addAll(defaultIgnoredUrls.toList())
+            }
         }
-    }
 }
