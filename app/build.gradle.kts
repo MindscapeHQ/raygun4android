@@ -224,6 +224,7 @@ dependencies {
     androidTestDebugImplementation(libs.androidx.test.espresso.intents)
     androidTestImplementation(libs.androidx.test.runner)
     androidTestImplementation(libs.androidx.test.rules)
+    androidTestImplementation(libs.androidx.work.testing)
 
     debugImplementation(libs.leakcanary)
 }

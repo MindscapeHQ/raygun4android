@@ -5,7 +5,7 @@ import androidx.test.espresso.action.ViewActions.click
 import androidx.test.espresso.assertion.ViewAssertions.matches
 import androidx.test.espresso.intent.Intents.intended
 import androidx.test.espresso.intent.matcher.IntentMatchers.hasComponent
-import androidx.test.espresso.intent.rule.IntentsTestRule
+import androidx.test.espresso.intent.rule.IntentsRule
 import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
 import androidx.test.espresso.matcher.ViewMatchers.isEnabled
 import androidx.test.espresso.matcher.ViewMatchers.withId
@@ -21,7 +21,7 @@ import org.junit.runner.RunWith
 class MainActivityTest {
     @get:Rule val activityRule = ActivityScenarioRule(MainActivity::class.java)
 
-    @get:Rule val intentRule = IntentsTestRule(MainActivity::class.java)
+    @get:Rule val intentRule = IntentsRule()
 
     @Test
     fun testPackageContext() {

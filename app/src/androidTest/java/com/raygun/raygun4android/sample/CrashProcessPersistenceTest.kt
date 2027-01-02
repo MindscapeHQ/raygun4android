@@ -7,9 +7,17 @@ import android.content.ServiceConnection
 import android.os.IBinder
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import androidx.work.WorkInfo
+import androidx.work.WorkManager
+import androidx.work.impl.WorkManagerImpl
+import androidx.work.testing.WorkManagerTestInitHelper
 import com.raygun.raygun4android.OkHttpClientBuilder
 import com.raygun.raygun4android.RaygunClient
 import com.raygun.raygun4android.RaygunSettings
+import com.raygun.raygun4android.workers.CrashReportingWorker
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import okhttp3.OkHttpClient
 import okhttp3.Protocol
 import okhttp3.Response
@@ -34,12 +42,17 @@ class CrashProcessPersistenceTest {
     @Before
     fun setUp() {
         clearReports()
+        WorkManagerTestInitHelper.initializeTestWorkManager(context)
         RaygunClient.init(context, null, "1.0.0")
     }
 
     @After
+    @Suppress("RestrictedApi")
     fun tearDown() {
         RaygunClient.setOkHttpClientBuilder(null)
+        WorkManagerTestInitHelper.closeWorkDatabase()
+        // Restore the app's default WorkManager for the other instrumentation tests.
+        WorkManagerImpl.setDelegate(null)
         clearReports()
     }
 
@@ -58,7 +71,6 @@ class CrashProcessPersistenceTest {
         assertTrue(reports.single().readText().contains(CrashProcessService.CRASH_MESSAGE))
 
         val deliveredPayload = AtomicReference<String>()
-        val reportDelivered = CountDownLatch(1)
         RaygunClient.setOkHttpClientBuilder(
             object : OkHttpClientBuilder {
                 override fun build(): OkHttpClient =
@@ -68,7 +80,6 @@ class CrashProcessPersistenceTest {
                             val buffer = Buffer()
                             chain.request().body?.writeTo(buffer)
                             deliveredPayload.set(buffer.readUtf8())
-                            reportDelivered.countDown()
                             Response
                                 .Builder()
                                 .request(chain.request())
@@ -83,23 +94,28 @@ class CrashProcessPersistenceTest {
 
         RaygunClient.init(context, "test-api-key", "1.0.0")
 
-        assertTrue(reportDelivered.await(REPORT_TIMEOUT_MILLIS, TimeUnit.MILLISECONDS))
+        // init scans the cache asynchronously. Only satisfy connectivity once it queues the report.
+        runBlocking {
+            withTimeout(REPORT_TIMEOUT_MILLIS) {
+                val work =
+                    WorkManager
+                        .getInstance(context)
+                        .getWorkInfosByTagFlow(CrashReportingWorker::class.java.name)
+                val queued = work.first { it.isNotEmpty() }.single()
+                requireNotNull(WorkManagerTestInitHelper.getTestDriver(context))
+                    .setAllConstraintsMet(queued.id)
+                val completed = work.first { it.single().state.isFinished }.single()
+                assertEquals(WorkInfo.State.SUCCEEDED, completed.state)
+            }
+        }
         assertTrue(deliveredPayload.get().contains(CrashProcessService.CRASH_MESSAGE))
-        waitForReportsToBeRemoved()
+        assertTrue(reports().isEmpty())
     }
 
     private fun reports(): Array<File> =
         reportDirectory.listFiles { file ->
             file.extension == RaygunSettings.DEFAULT_FILE_EXTENSION
         } ?: emptyArray()
-
-    private fun waitForReportsToBeRemoved() {
-        val deadline = System.currentTimeMillis() + REPORT_TIMEOUT_MILLIS
-        while (reports().isNotEmpty() && System.currentTimeMillis() < deadline) {
-            Thread.sleep(POLL_INTERVAL_MILLIS)
-        }
-        assertTrue(reports().isEmpty())
-    }
 
     private fun clearReports() {
         reportDirectory.listFiles()?.forEach(File::delete)
@@ -150,6 +166,5 @@ class CrashProcessPersistenceTest {
     companion object {
         private const val REPORT_TIMEOUT_MILLIS = 10_000L
         private const val PROCESS_TIMEOUT_MILLIS = 10_000L
-        private const val POLL_INTERVAL_MILLIS = 50L
     }
 }
