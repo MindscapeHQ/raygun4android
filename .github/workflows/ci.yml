@@ -9,6 +9,8 @@ concurrency:
   cancel-in-progress: true
 
 env:
+  # Avoid Maven Central rate limits on shared runners.
+  MAVEN_CENTRAL_MIRROR: https://maven-central.storage-download.googleapis.com/maven2/
   JAVA_VERSION: 17
   # See https://github.com/actions/setup-java?tab=readme-ov-file#supported-distributions
   JAVA_DISTRIBUTION: 'temurin'
