@@ -4,6 +4,7 @@ import org.gradle.api.attributes.Usage
 buildscript {
     repositories {
         google()
+        System.getenv("MAVEN_CENTRAL_MIRROR")?.takeIf { it.isNotBlank() }?.let { maven(it) }
         mavenCentral()
     }
     configurations.classpath {

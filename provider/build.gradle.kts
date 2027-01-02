@@ -71,6 +71,13 @@ tasks.withType<Zip>().configureEach {
     }
 }
 
+// Robolectric downloads Android SDK jars independently of Gradle's repositories.
+System.getenv("MAVEN_CENTRAL_MIRROR")?.takeIf { it.isNotBlank() }?.let { mirror ->
+    tasks.withType<Test>().configureEach {
+        systemProperty("robolectric.dependency.repo.url", mirror.trimEnd('/'))
+    }
+}
+
 dependencies {
     implementation(libs.androidx.appcompat)
     implementation(libs.gson)

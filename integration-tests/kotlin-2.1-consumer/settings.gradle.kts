@@ -1,6 +1,7 @@
 pluginManagement {
     repositories {
         google()
+        System.getenv("MAVEN_CENTRAL_MIRROR")?.takeIf { it.isNotBlank() }?.let { maven(it) }
         mavenCentral()
         gradlePluginPortal()
     }
@@ -13,6 +14,7 @@ dependencyResolutionManagement {
             url = uri(providers.gradleProperty("raygunRepository").get())
         }
         google()
+        System.getenv("MAVEN_CENTRAL_MIRROR")?.takeIf { it.isNotBlank() }?.let { maven(it) }
         mavenCentral()
     }
 }
