@@ -2,7 +2,7 @@
 
 ## Project and library organisation
 
-Building the project uses the Gradle 9.8.2 wrapper, Android Gradle Plugin (AGP) 9.5.0, JDK 17 or later, and Android SDK Platform 37.0. For IDE builds, use an Android Studio version that supports AGP 9.5.0; see the [Android Studio/AGP compatibility table](https://developer.android.com/build/releases/about-agp#android_gradle_plugin_and_android_studio_compatibility).
+Building the project uses the Gradle 9.9.4 wrapper, Android Gradle Plugin (AGP) 9.5.3, JDK 17 or later, and Android SDK Platform 37.0. For IDE builds, use an Android Studio version that supports AGP 9.5.3; see the [Android Studio/AGP compatibility table](https://developer.android.com/build/releases/about-agp#android_gradle_plugin_and_android_studio_compatibility).
 
 Install the SDK packages with `sdkmanager "platforms;android-37.0" "build-tools;37.0.0"`. Development tooling is separate from the supported, CI-validated SDK 37 consumer baseline: AGP 9.1.1, Gradle 9.3.1, and JDK 17. This baseline follows Android's supported SDK 37 tooling matrix; the AAR does not enforce these AGP or Gradle versions. Minimum device support remains API 23, and the sample app's target SDK remains 36.
 
